@@ -83,7 +83,7 @@ const Footer = () => {
         {/* Bottom Menu & Copyright Bar */}
         <div className="pt-8 border-t border-gray-200 dark:border-slate-800 flex flex-col md:flex-row justify-between items-center gap-6">
           <p className="text-sm font-medium text-slate-500 dark:text-gray-500 text-center">
-            &copy; {currentYear} {personalData.name}. Designed & Built with ❤️.
+            &copy; {currentYear} {personalData.name}
           </p>
           
           <Link 

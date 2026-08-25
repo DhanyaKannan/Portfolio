@@ -5,21 +5,21 @@ export const personalData = {
   profileImage: "/Dhanya.jpeg",
   resumeLink: "/RESUME-PLACEMENT.pdf",
   badges: [
-    { 
-      icon: "🎓", 
-      text: "MCA Graduate", 
+    {
+      icon: "🎓",
+      text: "MCA Graduate",
       positionClass: "absolute top-10 -left-10 md:-left-20",
       bgClass: "bg-blue-100"
     },
-    { 
-      icon: "💻", 
-      text: "Frontend Developer", 
+    {
+      icon: "💻",
+      text: "Frontend Developer",
       positionClass: "absolute bottom-10 -right-10 md:-right-20",
       bgClass: "bg-pink-100"
     },
-    { 
-      icon: "✨", 
-      text: "Quick Learner", 
+    {
+      icon: "✨",
+      text: "Quick Learner",
       positionClass: "absolute top-1/2 -right-8 md:-right-16 translate-y-[-50%]",
       bgClass: "bg-yellow-100"
     }
@@ -34,7 +34,7 @@ export const aboutData = {
   education: {
     title: "Education-UG",
     subtitle: "Bachelor of Computer Science (BSC.CS)",
-    percentage: "84%",
+    percentage: "85%",
     period: "2021 - 2024"
   },
   development: {
@@ -44,7 +44,7 @@ export const aboutData = {
   continuousLearning: {
     title: "Education-PG",
     subtitle: "Master of Computer Applications (MCA)",
-    percentage: "90%",
+    percentage: "91%",
     period: "2025 - 2027"
   }
 };
