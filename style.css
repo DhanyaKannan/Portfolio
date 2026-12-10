@@ -146,6 +146,7 @@ button,
 a {
   font: inherit;
   color: inherit;
+  touch-action: manipulation;
 }
 
 button:focus-visible,
@@ -1184,8 +1185,41 @@ a:focus-visible {
 }
 
 /* ==========================================================================
-   Responsive Rules (< 520px mobile adjustments)
+   Responsive Rules (All Devices: Tablet, Short Laptop, Mobile, Small & Landscape)
    ========================================================================== */
+@media (max-width: 768px) {
+  :root {
+    --radius: 164px;
+    --bubble-size: 76px;
+    --center-size: 132px;
+    --orbit-r: 90px;
+    --stage-height: 428px;
+  }
+}
+
+@media (max-height: 750px) {
+  :root {
+    --radius: 150px;
+    --bubble-size: 72px;
+    --center-size: 120px;
+    --orbit-r: 82px;
+    --stage-height: 392px;
+    --bottom-bar-clearance: 80px;
+  }
+
+  .page-shell {
+    padding-top: calc(14px + env(safe-area-inset-top));
+  }
+
+  .hero-header {
+    margin-bottom: 2px;
+  }
+
+  .hero-name {
+    font-size: clamp(1.65rem, 3.8vw, 2.25rem);
+  }
+}
+
 @media (max-width: 519px) {
   :root {
     --radius: 128px;
@@ -1257,6 +1291,11 @@ a:focus-visible {
     height: 13px;
   }
 
+  .panel-card {
+    border-radius: 20px;
+    max-height: min(86dvh, 720px);
+  }
+
   .panel-header {
     padding: 15px 16px 12px;
   }
@@ -1268,6 +1307,142 @@ a:focus-visible {
   .project-bubbles-row {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 10px;
+  }
+}
+
+@media (max-width: 375px) {
+  :root {
+    --radius: 108px;
+    --bubble-size: 56px;
+    --center-size: 86px;
+    --orbit-r: 54px;
+    --stage-height: 324px;
+    --bottom-bar-clearance: 76px;
+  }
+
+  .page-shell {
+    padding-right: calc(10px + env(safe-area-inset-right));
+    padding-left: calc(10px + env(safe-area-inset-left));
+  }
+
+  .orbit-chip {
+    padding: 1px 6px;
+    font-size: 0.58rem;
+  }
+
+  .bubble-label {
+    font-size: 0.72rem;
+  }
+
+  .bottom-bar {
+    padding-right: calc(8px + env(safe-area-inset-right));
+    padding-left: calc(8px + env(safe-area-inset-left));
+  }
+
+  .bottom-bar-inner,
+  .bottom-bar-actions {
+    gap: 4px;
+  }
+
+  .bar-btn--ghost {
+    padding: 6px 8px;
+    font-size: 0.7rem;
+    gap: 4px;
+  }
+
+  .bar-btn--icon {
+    width: 30px;
+    height: 30px;
+  }
+
+  .bar-btn--primary {
+    padding: 7px 12px;
+    font-size: 0.76rem;
+  }
+
+  .bar-icon {
+    width: 12px;
+    height: 12px;
+  }
+
+  .project-bubble-orb {
+    width: 52px;
+    height: 52px;
+  }
+
+  .project-bubble-orb svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .project-bubble-name {
+    font-size: 0.76rem;
+  }
+}
+
+@media (max-height: 540px) {
+  :root {
+    --radius: 102px;
+    --bubble-size: 52px;
+    --center-size: 78px;
+    --orbit-r: 50px;
+    --stage-height: 286px;
+    --bottom-bar-clearance: 68px;
+  }
+
+  .page-shell {
+    padding-top: calc(10px + env(safe-area-inset-top));
+  }
+
+  .hero-header {
+    margin-bottom: 0;
+  }
+
+  .hero-name {
+    font-size: 1.45rem;
+  }
+
+  .hero-role {
+    margin-top: 2px;
+    font-size: 0.9rem;
+  }
+
+  .orbit-chip {
+    padding: 1px 6px;
+    font-size: 0.58rem;
+  }
+
+  .bubble-label {
+    top: calc(100% + 4px);
+    font-size: 0.72rem;
+  }
+
+  .bottom-bar {
+    padding-top: 6px;
+    padding-bottom: calc(8px + env(safe-area-inset-bottom));
+  }
+
+  .panel-card {
+    max-height: 88dvh;
+  }
+}
+
+@media (hover: none) {
+  .bubble-btn:hover .bubble-orb {
+    transform: none;
+    color: var(--text-primary);
+    box-shadow:
+      inset 0 0 0 1.5px var(--bubble-ring),
+      0 12px 26px var(--bubble-shadow),
+      0 0 18px var(--accent-soft);
+  }
+
+  .bubble-btn:hover .bubble-label {
+    color: var(--text-primary);
+  }
+
+  .center-badge:hover {
+    transform: none;
   }
 }
 
