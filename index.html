@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description"
+    content="Personal portfolio of Dhanya Kannan — Full-Stack Developer & MCA Student building React, Node.js, and React Native apps.">
+  <meta name="theme-color" content="#0F172A" id="theme-color-meta">
+  <title>Dhanya Kannan — Full-Stack Developer</title>
+  <script>
+    (function () {
+      var theme = "dark";
+      try {
+        var saved = localStorage.getItem("portfolio-theme");
+        if (saved === "light" || saved === "dark") {
+          theme = saved;
+        } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) {
+          theme = "light";
+        }
+      } catch (_e) {
+        if (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) {
+          theme = "light";
+        }
+      }
+      document.documentElement.setAttribute("data-theme", theme);
+      var meta = document.getElementById("theme-color-meta");
+      if (meta) {
+        meta.setAttribute("content", theme === "light" ? "#FFF3F7" : "#0F172A");
+      }
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+  <!-- Ambient radial glows -->
+  <div class="bg-ambient" aria-hidden="true">
+    <div class="bg-glow bg-glow--sky"></div>
+    <div class="bg-glow bg-glow--violet"></div>
+  </div>
+
+  <!-- Particle burst overlay for bubble pops and background taps -->
+  <div id="particle-layer" class="particle-layer" aria-hidden="true"></div>
+
+  <div class="page-shell">
+    <!-- Top centered header -->
+    <header class="hero-header">
+      <h1 class="hero-name">Dhanya Kannan</h1>
+      <h2 class="hero-role"><span id="role"></span></h2>
+    </header>
+
+    <!-- Main radial navigation stage -->
+    <main class="radial-stage" aria-label="Portfolio navigation">
+      <div id="radial-menu" class="radial-menu" data-open="true">
+        <!-- Orbiting tech chips around the center badge -->
+        <div class="orbit-ring" aria-hidden="true">
+          <div class="orbit-item" style="--orbit-angle: 0deg;">
+            <span class="orbit-chip">React</span>
+          </div>
+          <div class="orbit-item" style="--orbit-angle: 90deg;">
+            <span class="orbit-chip">Node</span>
+          </div>
+          <div class="orbit-item" style="--orbit-angle: 180deg;">
+            <span class="orbit-chip">Mongo</span>
+          </div>
+          <div class="orbit-item" style="--orbit-angle: 270deg;">
+            <span class="orbit-chip">Expo</span>
+          </div>
+        </div>
+
+        <!-- Center badge toggles radial menu open/closed -->
+        <button id="center-badge" type="button" class="center-badge" aria-expanded="true"
+          aria-controls="bubble-nav-list" aria-label="Toggle navigation menu">
+          <span id="center-badge-content" class="center-badge-content">DK</span>
+        </button>
+
+        <!-- Six radial glass bubbles (clockwise from top) -->
+        <div id="bubble-nav-list" class="bubble-nav-list" role="group" aria-label="Portfolio sections">
+          <!-- 1. About (Top: -90deg) -->
+          <div class="bubble-slot" data-index="0" style="--angle: -90deg; --delay: 0ms;">
+            <div class="bubble-lean">
+              <div class="bubble-float" style="--float-delay: 0s; --float-duration: 3.8s;">
+                <button type="button" class="bubble-btn" data-section="about" aria-label="Open About section">
+                  <span class="bubble-orb" aria-hidden="true">
+                    <svg class="bubble-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="8" r="4"></circle>
+                      <path d="M5 20a7 7 0 0 1 14 0"></path>
+                    </svg>
+                  </span>
+                  <span class="bubble-label">About</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Skills (Top-Right: -30deg) -->
+          <div class="bubble-slot" data-index="1" style="--angle: -30deg; --delay: 55ms;">
+            <div class="bubble-lean">
+              <div class="bubble-float" style="--float-delay: -0.6s; --float-duration: 4.1s;">
+                <button type="button" class="bubble-btn" data-section="skills" aria-label="Open Skills section">
+                  <span class="bubble-orb" aria-hidden="true">
+                    <svg class="bubble-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="16 18 22 12 16 6"></polyline>
+                      <polyline points="8 6 2 12 8 18"></polyline>
+                    </svg>
+                  </span>
+                  <span class="bubble-label">Skills</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Projects (Bottom-Right: 30deg) -->
+          <div class="bubble-slot" data-index="2" style="--angle: 30deg; --delay: 110ms;">
+            <div class="bubble-lean">
+              <div class="bubble-float" style="--float-delay: -1.3s; --float-duration: 3.7s;">
+                <button type="button" class="bubble-btn" data-section="projects" aria-label="Open Projects section">
+                  <span class="bubble-orb" aria-hidden="true">
+                    <svg class="bubble-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+                      <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+                      <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+                      <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+                    </svg>
+                  </span>
+                  <span class="bubble-label">Projects</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. Education (Bottom: 90deg) -->
+          <div class="bubble-slot" data-index="3" style="--angle: 90deg; --delay: 165ms;">
+            <div class="bubble-lean">
+              <div class="bubble-float" style="--float-delay: -1.9s; --float-duration: 4.2s;">
+                <button type="button" class="bubble-btn" data-section="education" aria-label="Open Education section">
+                  <span class="bubble-orb" aria-hidden="true">
+                    <svg class="bubble-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M22 10L12 5 2 10l10 5 10-5z"></path>
+                      <path d="M6 12.5V17c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5"></path>
+                    </svg>
+                  </span>
+                  <span class="bubble-label">Education</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5. Resume (Bottom-Left: 150deg) -->
+          <div class="bubble-slot" data-index="4" style="--angle: 150deg; --delay: 220ms;">
+            <div class="bubble-lean">
+              <div class="bubble-float" style="--float-delay: -2.4s; --float-duration: 3.9s;">
+                <button type="button" class="bubble-btn" data-section="resume" aria-label="Open Resume section">
+                  <span class="bubble-orb" aria-hidden="true">
+                    <svg class="bubble-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                      <polyline points="14 2 14 8 20 8"></polyline>
+                      <line x1="8" y1="13" x2="16" y2="13"></line>
+                      <line x1="8" y1="17" x2="13" y2="17"></line>
+                    </svg>
+                  </span>
+                  <span class="bubble-label">Resume</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 6. Contact (Top-Left: 210deg) -->
+          <div class="bubble-slot" data-index="5" style="--angle: 210deg; --delay: 275ms;">
+            <div class="bubble-lean">
+              <div class="bubble-float" style="--float-delay: -3.0s; --float-duration: 4.3s;">
+                <button type="button" class="bubble-btn" data-section="contact" aria-label="Open Contact section">
+                  <span class="bubble-orb" aria-hidden="true">
+                    <svg class="bubble-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                      <polyline points="3 7 12 13 21 7"></polyline>
+                    </svg>
+                  </span>
+                  <span class="bubble-label">Contact</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Fixed bottom navigation bar -->
+  <footer class="bottom-bar" aria-label="Quick actions">
+    <div class="bottom-bar-inner">
+      <button id="list-view-btn" type="button" class="bar-btn bar-btn--ghost" aria-label="View all sections as a list">
+        <svg class="bar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="8" y1="6" x2="21" y2="6"></line>
+          <line x1="8" y1="12" x2="21" y2="12"></line>
+          <line x1="8" y1="18" x2="21" y2="18"></line>
+          <circle cx="4" cy="6" r="1"></circle>
+          <circle cx="4" cy="12" r="1"></circle>
+          <circle cx="4" cy="18" r="1"></circle>
+        </svg>
+        <span>View as list</span>
+      </button>
+
+      <a href="./Resume-DhanyaK.pdf" target="_blank" rel="noopener" class="bar-btn bar-btn--primary"
+        aria-label="View resume PDF in a new tab">
+        <span>View resume</span>
+      </a>
+
+      <div class="bottom-bar-actions">
+        <button id="sound-toggle-btn" type="button" class="bar-btn bar-btn--ghost" aria-pressed="false"
+          aria-label="Toggle bubble sound effects">
+          <svg id="sound-icon-off" class="bar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+          <svg id="sound-icon-on" class="bar-icon is-hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <span id="sound-toggle-label">Sound off</span>
+        </button>
+
+        <button id="theme-toggle-btn" type="button" class="bar-btn bar-btn--ghost bar-btn--icon"
+          aria-label="Switch to light mode" title="Switch to light mode">
+          <svg id="theme-icon-sun" class="bar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <line x1="12" y1="2" x2="12" y2="4"></line>
+            <line x1="12" y1="20" x2="12" y2="22"></line>
+            <line x1="4.93" y1="4.93" x2="6.34" y2="6.34"></line>
+            <line x1="17.66" y1="17.66" x2="19.07" y2="19.07"></line>
+            <line x1="2" y1="12" x2="4" y2="12"></line>
+            <line x1="20" y1="12" x2="22" y2="12"></line>
+            <line x1="4.93" y1="19.07" x2="6.34" y2="17.66"></line>
+            <line x1="17.66" y1="6.34" x2="19.07" y2="4.93"></line>
+          </svg>
+          <svg id="theme-icon-moon" class="bar-icon is-hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal dialog overlay with clip-path circle expansion origin -->
+  <div id="panel-overlay" class="panel-overlay" role="dialog" aria-modal="true" aria-labelledby="panel-title"
+    aria-hidden="true" hidden>
+    <div id="panel-card" class="panel-card">
+      <div class="panel-header">
+        <h2 id="panel-title" class="panel-title"></h2>
+        <button id="panel-close-btn" type="button" class="panel-close-btn" aria-label="Close panel">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div id="panel-body" class="panel-body"></div>
+    </div>
+  </div>
+
+  <script src="./script.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/typed.js@2.1.0/dist/typed.umd.js"></script>
+  <script>
+    if (window.Typed) {
+      new Typed('#role', {
+        strings: ['Full-Stack Developer', 'Mobile App Developer', 'MCA Student'],
+        typeSpeed: 70,
+        backSpeed: 40,
+        backDelay: 1500,
+        loop: true
+      });
+    } else {
+      document.getElementById('role').textContent = 'Full-Stack Developer';
+    }
+  </script>
+</body>
+
+</html>
